@@ -8,14 +8,17 @@ A command-line interface for [Checkson](https://checkson.io)
 
 ## Installation
 
+Available for Linux, macOS and Windows. Download the package for your operating
+system and architecture from the [latest release](https://github.com/checkson-io/checkson-cli/releases/latest).
+
 ### Ubuntu / Debian
 
 Download the newest .deb package for your architecture from the [releases page](https://github.com/checkson-io/checkson-cli/releases).
 
-Then:
+Install the downloaded package. Replace the filename with the one you downloaded:
 
-```
-sudo apt install ./checkson-cli_1.0.16_linux_amd64.deb
+```bash
+sudo apt install ./checkson-cli_VERSION_linux_ARCH.deb
 ```
 
 ### Snap
@@ -24,18 +27,27 @@ sudo apt install ./checkson-cli_1.0.16_linux_amd64.deb
 sudo snap install checkson
 ```
 
-### Manual
+### macOS / Linux
 
-Download the newest .tar.gz file for your architecture from the [releases page](https://github.com/checkson-io/checkson-cli/releases).
+Download the .tar.gz archive for your operating system and architecture from the
+releases page. Extract it and move the `checkson` binary to a directory on your
+`PATH`, for example `/usr/local/bin`.
 
-Then:
+### Windows
+
+Download the Windows archive for your architecture from the releases page.
+Extract it and add the directory containing `checkson.exe` to your `PATH`.
+
+### Check installation
 
 ```bash
-tar xvzf checkson-cli_1.0.16_linux_amd64.tar.gz -C /tmp
-sudo mv /tmp/checkson /usr/local/bin
+checkson version
 ```
 
 ## Usage
+
+For all available commands and flags, use `checkson --help` or command help such
+as `checkson create --help`.
 
 ### Login to Checkson
 
@@ -44,6 +56,15 @@ checkson login
 ```
 
 You will be asked to login on https://app.checkson.io and to authorize the CLI.
+
+You can also login with a personal access token created in the web app:
+
+```bash
+checkson login --personal-access-token "$CHECKSON_TOKEN"
+```
+
+Set `CHECKSON_TOKEN` to your token before running this command. Do not store the
+token in source control.
 
 
 ### List checks
@@ -56,6 +77,10 @@ checkson list
 
 ### Create check
 
+A check runs a Docker image on a recurring schedule. The image must be available
+in a container registry. See the [quickstart](https://docs.checkson.io/quickstart/)
+for implementing and publishing your own check.
+
 This creates a new check that checks a website for SSL/TLS errors and sends
 an email if a problem is found:
 
@@ -65,6 +90,13 @@ checkson create new-check \
   --env URL=https://yourwebsite.com \
   --email me@example.com
 ```
+
+The `--email` option also creates an email notification channel for this check.
+To use an existing channel, pass `--channel CHANNEL` instead. Repeat `--channel`
+to use more than one channel.
+
+The default check interval is 10 minutes. Use `--check-interval` to change it and
+`--failure-threshold` to set how many consecutive failed runs make a check critical.
 
 ### Edit a check
 
@@ -88,6 +120,10 @@ configuration, supply every writable property in a JSON file:
 checkson edit new-check --file check.json
 ```
 
+Use `checkson show new-check` to read the current configuration before editing.
+Keep the values you do not want to change. The output also contains status fields
+which must not be included in the configuration file.
+
 All fields are required; omitted properties are rejected. This replaces the
 configuration without merging existing settings. Use `null` for unused Docker
 credentials, `{}` for no environment variables, and `[]` for no notification
@@ -99,6 +135,59 @@ This shows details of the given check:
 
 ```bash
 checkson show new-check
+```
+
+### List check runs
+
+This shows runs of the given check:
+
+```bash
+checkson runs new-check
+```
+
+Omit the check name to show runs of all checks.
+
+### Show run logs
+
+This shows the log output of the most recent run:
+
+```bash
+checkson logs new-check
+```
+
+To show logs of a specific run, pass its ID from `checkson runs`:
+
+```bash
+checkson logs new-check RUN_ID
+```
+
+### Notification channels
+
+List existing notification channels:
+
+```bash
+checkson channels list
+```
+
+Show the configuration of a channel:
+
+```bash
+checkson channels show alerts
+```
+
+Create or update an email notification channel:
+
+```bash
+checkson channels create alerts --type email --email me@example.com
+```
+
+Use it when creating a check:
+
+```bash
+checkson create new-check \
+  --docker-image ghcr.io/checkson-io/checkson-testssl-check:main \
+  --env URL=https://yourwebsite.com \
+  --channel alerts
 ```
 
 ## Origin
