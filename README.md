@@ -190,6 +190,11 @@ checkson create new-check \
   --channel alerts
 ```
 
+### Usage with coding agents
+
+See the [agent guide](docs/agent-guide.md) for setting up checks, updating their
+configuration and inspecting results with a coding agent.
+
 ## Origin
 
 This command line tool is partly based on [kafkactl](https://github.com/deviceinsight/kafkactl)
