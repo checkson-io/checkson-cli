@@ -11,6 +11,25 @@ A command-line interface for [Checkson](https://checkson.io)
 Available for Linux, macOS and Windows. Download the package for your operating
 system and architecture from the [latest release](https://github.com/checkson-io/checkson-cli/releases/latest).
 
+### macOS / Linux install script
+
+Download and run the installer:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/checkson-io/checkson-cli/main/install.sh | sh
+```
+
+The script downloads the latest release, verifies its SHA256 checksum and installs
+`checkson` in `~/.local/bin`. Add this directory to your `PATH` if needed.
+Requires `curl`, `tar` and either `sha256sum` or `shasum`.
+
+To choose a version or installation directory, download the script first:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/checkson-io/checkson-cli/main/install.sh -o install.sh
+CHECKSON_VERSION=1.0.18 CHECKSON_INSTALL_DIR="$HOME/.local/bin" sh install.sh
+```
+
 ### Ubuntu / Debian
 
 Download the newest .deb package for your architecture from the [releases page](https://github.com/checkson-io/checkson-cli/releases).

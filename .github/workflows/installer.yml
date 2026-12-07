@@ -1,0 +1,46 @@
+name: Installer
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-15-intel, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Check shell syntax
+        run: sh -n install.sh
+      - name: Test installer
+        run: python3 scripts/test_install.py
+      - name: Install released CLI
+        shell: bash
+        env:
+          CHECKSON_INSTALL_DIR: ${{ runner.temp }}/checkson-install/bin
+          CHECKSON_VERSION: ${{ github.event_name == 'release' && github.event.release.tag_name || '' }}
+        run: |
+          sh install.sh
+          "$CHECKSON_INSTALL_DIR/checkson" version
+          "$CHECKSON_INSTALL_DIR/checkson" --help
+      - name: Reinstall released CLI
+        shell: bash
+        env:
+          CHECKSON_INSTALL_DIR: ${{ runner.temp }}/checkson-install/bin
+          CHECKSON_VERSION: ${{ github.event_name == 'release' && github.event.release.tag_name || '' }}
+        run: |
+          test -x "$CHECKSON_INSTALL_DIR/checkson"
+          sh install.sh
+          "$CHECKSON_INSTALL_DIR/checkson" version
+          "$CHECKSON_INSTALL_DIR/checkson" --help
