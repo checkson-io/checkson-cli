@@ -2,7 +2,15 @@ name: Installer
 
 on:
   pull_request:
+    paths-ignore:
+      - '.gitignore'
+      - '**/*.md'
+      - 'docs/**'
   push:
+    paths-ignore:
+      - '.gitignore'
+      - '**/*.md'
+      - 'docs/**'
     branches: [main]
   release:
     types: [published]

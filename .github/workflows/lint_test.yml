@@ -2,11 +2,19 @@ name: Lint / Test / Build
 
 on:
   push:
+    paths-ignore:
+      - '.gitignore'
+      - '**/*.md'
+      - 'docs/**'
     branches:
       - main
     tags:
       - v*
   pull_request:
+    paths-ignore:
+      - '.gitignore'
+      - '**/*.md'
+      - 'docs/**'
 
 permissions:
   contents: read
