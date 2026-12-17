@@ -2,7 +2,19 @@ name: Installer
 
 on:
   pull_request:
+    paths:
+      - 'install.sh'
+      - 'scripts/test_install.py'
+      - '.github/workflows/installer.yml'
+      - '.goreleaser.yml'
+      - '.github/workflows/release.yml'
   push:
+    paths:
+      - 'install.sh'
+      - 'scripts/test_install.py'
+      - '.github/workflows/installer.yml'
+      - '.goreleaser.yml'
+      - '.github/workflows/release.yml'
     branches: [main]
   release:
     types: [published]
